@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ResolutionUnlock</AssemblyName>
+    <RootNamespace>ResolutionUnlock</RootNamespace>
+    <Version>1.3.0</Version>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Folder with BepInEx.dll and 0Harmony.dll. Override with -p:BepInExCore=<path>. -->
+    <BepInExCore Condition="'$(BepInExCore)' == ''">_refs\BepInEx</BepInExCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx 5.4.23.2 core assemblies, copied from the official release zip. -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCore)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Compile-only stand-in for UnityEngine. At runtime the game supplies the real one.
+         For an exact API match, replace it with a Reference to the game's
+         HOUSHOU PLAYER_Data\Managed\UnityEngine.CoreModule.dll. -->
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
